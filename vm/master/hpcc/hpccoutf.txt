@@ -1,0 +1,632 @@
+########################################################################
+This is the DARPA/DOE HPC Challenge Benchmark version 1.5.0 October 2012
+Produced by Jack Dongarra and Piotr Luszczek
+Innovative Computing Laboratory
+University of Tennessee Knoxville and Oak Ridge National Laboratory
+
+See the source files for authors of specific codes.
+Compiled on Apr  1 2024 at 06:02:28
+Current time (1774367746) is Tue Mar 24 15:55:46 2026
+
+Hostname: 'master'
+########################################################################
+================================================================================
+HPLinpack 2.0  --  High-Performance Linpack benchmark  --   September 10, 2008
+Written by A. Petitet and R. Clint Whaley,  Innovative Computing Laboratory, UTK
+Modified by Piotr Luszczek, Innovative Computing Laboratory, UTK
+Modified by Julien Langou, University of Colorado Denver
+================================================================================
+
+An explanation of the input/output parameters follows:
+T/V    : Wall time / encoded variant.
+N      : The order of the coefficient matrix A.
+NB     : The partitioning blocking factor.
+P      : The number of process rows.
+Q      : The number of process columns.
+Time   : Time in seconds to solve the linear system.
+Gflops : Rate of execution for solving the linear system.
+
+The following parameter values will be used:
+
+N      :   11520
+NB     :      64      128      192      256
+PMAP   : Row-major process mapping
+P      :       1
+Q      :       3
+PFACT  :   Right
+NBMIN  :       4
+NDIV   :       2
+RFACT  :   Crout
+BCAST  :  1ringM
+DEPTH  :       1
+SWAP   : Mix (threshold = 64)
+L1     : transposed form
+U      : transposed form
+EQUIL  : yes
+ALIGN  : 8 double precision words
+
+--------------------------------------------------------------------------------
+
+- The matrix A is randomly generated for each test.
+- The following scaled residual check will be computed:
+      ||Ax-b||_oo / ( eps * ( || x ||_oo * || A ||_oo + || b ||_oo ) * N )
+- The relative machine precision (eps) is taken to be               1.110223e-16
+- Computational tests pass if scaled residuals are less than                16.0
+
+Begin of MPIRandomAccess section.
+Running on 3 processors
+Total Main table size = 2^26 = 67108864 words
+PE Main table size = (2^26)/3  = 22369622 words/PE MAX
+Default number of updates (RECOMMENDED) = 268435456
+Number of updates EXECUTED = 93003252 (for a TIME BOUND of 60.00 secs)
+CPU time used = 1.766648 seconds
+Real time used = 43.636232 seconds
+0.002131331 Billion(10^9) Updates    per second [GUP/s]
+0.000710444 Billion(10^9) Updates/PE per second [GUP/s]
+Verification:  CPU time used = 3.863552 seconds
+Verification:  Real time used = 121.032694 seconds
+Found 0 errors in 67108864 locations (passed).
+Current time (1774367913) is Tue Mar 24 15:58:33 2026
+
+End of MPIRandomAccess section.
+Begin of StarRandomAccess section.
+Main table size   = 2^25 = 33554432 words
+Number of updates = 134217728
+CPU time used  = 0.207462 seconds
+Real time used = 6.083619 seconds
+0.022062152 Billion(10^9) Updates    per second [GUP/s]
+Found 0 errors in 33554432 locations (passed).
+Node(s) with error 0
+Minimum GUP/s 0.022062
+Average GUP/s 0.029004
+Maximum GUP/s 0.032767
+Current time (1774367924) is Tue Mar 24 15:58:44 2026
+
+End of StarRandomAccess section.
+Begin of SingleRandomAccess section.
+Node(s) with error 0
+Node selected 2
+Single GUP/s 0.048576
+Current time (1774367929) is Tue Mar 24 15:58:49 2026
+
+End of SingleRandomAccess section.
+Begin of MPIRandomAccess_LCG section.
+Running on 3 processors
+Total Main table size = 2^26 = 67108864 words
+PE Main table size = (2^26)/3  = 22369622 words/PE MAX
+Default number of updates (RECOMMENDED) = 268435456
+Number of updates EXECUTED = 130895187 (for a TIME BOUND of 60.00 secs)
+CPU time used = 0.093925 seconds
+Real time used = 62.095109 seconds
+0.002107979 Billion(10^9) Updates    per second [GUP/s]
+0.000702660 Billion(10^9) Updates/PE per second [GUP/s]
+Verification:  CPU time used = 3.617025 seconds
+Verification:  Real time used = 162.985467 seconds
+Found 0 errors in 67108864 locations (passed).
+Current time (1774368156) is Tue Mar 24 16:02:36 2026
+
+End of MPIRandomAccess_LCG section.
+Begin of StarRandomAccess_LCG section.
+Main table size   = 2^25 = 33554432 words
+Number of updates = 134217728
+CPU time used  = 0.160762 seconds
+Real time used = 6.598155 seconds
+0.020341706 Billion(10^9) Updates    per second [GUP/s]
+Found 0 errors in 33554432 locations (passed).
+Node(s) with error 0
+Minimum GUP/s 0.020342
+Average GUP/s 0.028135
+Maximum GUP/s 0.032333
+Current time (1774368168) is Tue Mar 24 16:02:48 2026
+
+End of StarRandomAccess_LCG section.
+Begin of SingleRandomAccess_LCG section.
+Node(s) with error 0
+Node selected 1
+Single GUP/s 0.046968
+Current time (1774368174) is Tue Mar 24 16:02:54 2026
+
+End of SingleRandomAccess_LCG section.
+Begin of PTRANS section.
+M: 5760
+N: 5760
+MB: 64 128 192 256
+NB: 64 128 192 256
+P: 1
+Q: 3
+TIME   M     N    MB  NB  P   Q     TIME   CHECK   GB/s   RESID
+---- ----- ----- --- --- --- --- -------- ------ -------- -----
+WALL  5760  5760  64  64   1   3     0.71 PASSED    0.374  0.00
+CPU   5760  5760  64  64   1   3     0.30 PASSED    0.879  0.00
+WALL  5760  5760  64  64   1   3     0.61 PASSED    0.374  0.00
+CPU   5760  5760  64  64   1   3     0.02 PASSED   11.266  0.00
+WALL  5760  5760  64  64   1   3     0.66 PASSED    0.374  0.00
+CPU   5760  5760  64  64   1   3     0.03 PASSED    9.042  0.00
+WALL  5760  5760  64  64   1   3     0.77 PASSED    0.345  0.00
+CPU   5760  5760  64  64   1   3     0.03 PASSED    8.617  0.00
+WALL  5760  5760  64  64   1   3     0.76 PASSED    0.345  0.00
+CPU   5760  5760  64  64   1   3     0.02 PASSED   10.850  0.00
+WALL  5760  5760 128 128   1   3     0.81 PASSED    0.329  0.00
+CPU   5760  5760 128 128   1   3     0.02 PASSED   12.247  0.00
+WALL  5760  5760 128 128   1   3     0.66 PASSED    0.329  0.00
+CPU   5760  5760 128 128   1   3     0.03 PASSED    8.806  0.00
+WALL  5760  5760 128 128   1   3     0.63 PASSED    0.329  0.00
+CPU   5760  5760 128 128   1   3     0.03 PASSED    9.065  0.00
+WALL  5760  5760 128 128   1   3     0.61 PASSED    0.329  0.00
+CPU   5760  5760 128 128   1   3     0.03 PASSED    8.712  0.00
+WALL  5760  5760 128 128   1   3     0.64 PASSED    0.329  0.00
+CPU   5760  5760 128 128   1   3     0.04 PASSED    6.588  0.00
+WALL  5760  5760 192 192   1   3     0.63 PASSED    0.424  0.00
+CPU   5760  5760 192 192   1   3     0.04 PASSED    6.617  0.00
+WALL  5760  5760 192 192   1   3     0.60 PASSED    0.424  0.00
+CPU   5760  5760 192 192   1   3     0.03 PASSED    7.806  0.00
+WALL  5760  5760 192 192   1   3     0.60 PASSED    0.424  0.00
+CPU   5760  5760 192 192   1   3     0.01 PASSED   26.004  0.00
+WALL  5760  5760 192 192   1   3     0.62 PASSED    0.424  0.00
+CPU   5760  5760 192 192   1   3     0.03 PASSED    8.931  0.00
+WALL  5760  5760 192 192   1   3     0.61 PASSED    0.424  0.00
+CPU   5760  5760 192 192   1   3     0.02 PASSED   12.756  0.00
+WALL  5760  5760 256 256   1   3     0.84 PASSED    0.315  0.00
+CPU   5760  5760 256 256   1   3     0.05 PASSED    5.287  0.00
+WALL  5760  5760 256 256   1   3     0.68 PASSED    0.315  0.00
+CPU   5760  5760 256 256   1   3     0.04 PASSED    7.126  0.00
+WALL  5760  5760 256 256   1   3     0.72 PASSED    0.315  0.00
+CPU   5760  5760 256 256   1   3     0.05 PASSED    5.204  0.00
+WALL  5760  5760 256 256   1   3     0.68 PASSED    0.315  0.00
+CPU   5760  5760 256 256   1   3     0.04 PASSED    6.786  0.00
+WALL  5760  5760 256 256   1   3     0.70 PASSED    0.315  0.00
+CPU   5760  5760 256 256   1   3     0.05 PASSED    4.843  0.00
+
+Finished   20 tests, with the following results:
+   20 tests completed and passed residual checks.
+    0 tests completed and failed residual checks.
+    0 tests skipped because of illegal input values.
+
+END OF TESTS.
+Current time (1774368201) is Tue Mar 24 16:03:21 2026
+
+End of PTRANS section.
+Begin of StarDGEMM section.
+Scaled residual: 0.0104337
+Node(s) with error 0
+Minimum Gflop/s 1.770090
+Average Gflop/s 1.962854
+Maximum Gflop/s 2.104035
+Current time (1774368267) is Tue Mar 24 16:04:27 2026
+
+End of StarDGEMM section.
+Begin of SingleDGEMM section.
+Node(s) with error 0
+Node selected 2
+Single DGEMM Gflop/s 2.360400
+Current time (1774368317) is Tue Mar 24 16:05:17 2026
+
+End of SingleDGEMM section.
+Begin of StarSTREAM section.
+-------------------------------------------------------------
+This system uses 8 bytes per DOUBLE PRECISION word.
+-------------------------------------------------------------
+Array size = 14745600, Offset = 0
+Total memory required = 0.3296 GiB.
+Each test is run 10 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+The SCALAR value used for this run is 0.420000
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 13165 microseconds.
+   (= 13165 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+VERBOSE: total setup time for rank 0 = 0.196044 seconds
+-------------------------------------------------------------
+Function      Rate (GB/s)   Avg time     Min time     Max time
+Copy:          10.1443       0.0251       0.0233       0.0269
+Scale:          5.9034       0.0439       0.0400       0.0590
+Add:           12.3180       0.0524       0.0287       0.0649
+Triad:          6.6747       0.0571       0.0530       0.0660
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+Node(s) with error 0
+Minimum Copy GB/s 10.144281
+Average Copy GB/s 10.144281
+Maximum Copy GB/s 10.144281
+Minimum Scale GB/s 5.903371
+Average Scale GB/s 5.903371
+Maximum Scale GB/s 5.903371
+Minimum Add GB/s 12.318019
+Average Add GB/s 12.318019
+Maximum Add GB/s 12.318019
+Minimum Triad GB/s 6.674691
+Average Triad GB/s 6.674691
+Maximum Triad GB/s 6.674691
+Current time (1774368319) is Tue Mar 24 16:05:19 2026
+
+End of StarSTREAM section.
+Begin of SingleSTREAM section.
+Node(s) with error 0
+Node selected 1
+Single STREAM Copy GB/s 22.591410
+Single STREAM Scale GB/s 15.548184
+Single STREAM Add GB/s 16.573482
+Single STREAM Triad GB/s 17.039718
+Current time (1774368320) is Tue Mar 24 16:05:20 2026
+
+End of SingleSTREAM section.
+Begin of MPIFFT section.
+Number of nodes: 2
+Vector size:              8388608
+Generation time:     0.332
+Tuning:     0.183
+Computing:     1.380
+Inverse FFT:     1.314
+max(|x-x0|): 1.770e-15
+Gflop/s:     0.699
+Current time (1774368323) is Tue Mar 24 16:05:23 2026
+
+End of MPIFFT section.
+Begin of StarFFT section.
+Vector size: 8388608
+Generation time:     0.608
+Tuning:     0.001
+Computing:     0.585
+Inverse FFT:     0.418
+max(|x-x0|): 2.207e-15
+Node(s) with error 0
+Minimum Gflop/s 1.649603
+Average Gflop/s 2.096285
+Maximum Gflop/s 2.383315
+Current time (1774368326) is Tue Mar 24 16:05:26 2026
+
+End of StarFFT section.
+Begin of SingleFFT section.
+Node(s) with error 0
+Node selected 1
+Single FFT Gflop/s 3.252113
+Current time (1774368326) is Tue Mar 24 16:05:26 2026
+
+End of SingleFFT section.
+Begin of LatencyBandwidth section.
+
+------------------------------------------------------------------
+Latency-Bandwidth-Benchmark R1.5.1 (c) HLRS, University of Stuttgart
+Written by Rolf Rabenseifner, Gerrit Schulz, and Michael Speck, Germany
+
+Details - level 2
+-----------------
+
+MPI_Wtime granularity.
+Max. MPI_Wtick is 0.000000 sec
+wtick is set to   0.000001 sec
+
+Message Length: 8
+Latency   min / avg / max:   0.331819 /   0.331819 /   0.331819 msecs
+Bandwidth min / avg / max:      0.024 /      0.024 /      0.024 MByte/s
+
+MPI_Wtime granularity is ok.
+message size:                                  8
+max time :                             10.000000 secs
+latency for msg:                        0.331819 msecs
+estimation for ping pong:              29.863682 msecs
+max number of ping pong pairs       =        334
+max client pings = max server pongs =         18
+stride for latency                  =          1
+Message Length: 8
+Latency   min / avg / max:   0.267812 /   0.314063 /   0.341259 msecs
+Bandwidth min / avg / max:      0.023 /      0.026 /      0.030 MByte/s
+
+Message Length: 2000000
+Latency   min / avg / max:  10.477073 /  10.477073 /  10.477073 msecs
+Bandwidth min / avg / max:    190.893 /    190.893 /    190.893 MByte/s
+
+MPI_Wtime granularity is ok.
+message size:                            2000000
+max time :                             30.000000 secs
+latency for msg:                       10.477073 msecs
+estimation for ping pong:              83.816584 msecs
+max number of ping pong pairs       =        357
+max client pings = max server pongs =         18
+stride for latency                  =          1
+Message Length: 2000000
+Latency   min / avg / max:   8.890942 /  13.217228 /  18.400536 msecs
+Bandwidth min / avg / max:    108.692 /    159.286 /    224.948 MByte/s
+
+Message Size:                           8 Byte
+Natural Order Latency:           0.350994 msec
+Natural Order Bandwidth:         0.022792 MB/s
+Avg Random Order Latency:        0.342369 msec
+Avg Random Order Bandwidth:      0.023367 MB/s
+
+Message Size:                     2000000 Byte
+Natural Order Latency:          20.149963 msec
+Natural Order Bandwidth:        99.255764 MB/s
+Avg Random Order Latency:       18.253689 msec
+Avg Random Order Bandwidth:    109.566892 MB/s
+
+Execution time (wall clock)      =    40.124 sec on 3 processes
+ - for cross ping_pong latency   =     0.823 sec
+ - for cross ping_pong bandwidth =     1.376 sec
+ - for ring latency              =    11.395 sec
+ - for ring bandwidth            =    26.529 sec
+
+------------------------------------------------------------------
+Latency-Bandwidth-Benchmark R1.5.1 (c) HLRS, University of Stuttgart
+Written by Rolf Rabenseifner, Gerrit Schulz, and Michael Speck, Germany
+
+Major Benchmark results:
+------------------------
+
+Max Ping Pong Latency:                 0.341259 msecs
+Randomly Ordered Ring Latency:         0.342369 msecs
+Min Ping Pong Bandwidth:             108.692483 MB/s
+Naturally Ordered Ring Bandwidth:     99.255764 MB/s
+Randomly  Ordered Ring Bandwidth:    109.566892 MB/s
+
+------------------------------------------------------------------
+
+Detailed benchmark results:
+Ping Pong:
+Latency   min / avg / max:   0.267812 /   0.314063 /   0.341259 msecs
+Bandwidth min / avg / max:    108.692 /    159.286 /    224.948 MByte/s
+Ring:
+On naturally ordered ring: latency=      0.350994 msec, bandwidth=     99.255764 MB/s
+On randomly  ordered ring: latency=      0.342369 msec, bandwidth=    109.566892 MB/s
+
+------------------------------------------------------------------
+
+Benchmark conditions:
+ The latency   measurements were done with        8 bytes
+ The bandwidth measurements were done with  2000000 bytes
+ The ring communication was done in both directions on 3 processes
+ The Ping Pong measurements were done on
+  -           6 pairs of processes for latency benchmarking, and
+  -           6 pairs of processes for bandwidth benchmarking,
+ out of 3*(3-1) =          6 possible combinations on 3 processes.
+ (1 MB/s = 10**6 byte/sec)
+
+------------------------------------------------------------------
+Current time (1774368367) is Tue Mar 24 16:06:07 2026
+
+End of LatencyBandwidth section.
+Begin of HPL section.
+================================================================================
+HPLinpack 2.0  --  High-Performance Linpack benchmark  --   September 10, 2008
+Written by A. Petitet and R. Clint Whaley,  Innovative Computing Laboratory, UTK
+Modified by Piotr Luszczek, Innovative Computing Laboratory, UTK
+Modified by Julien Langou, University of Colorado Denver
+================================================================================
+
+An explanation of the input/output parameters follows:
+T/V    : Wall time / encoded variant.
+N      : The order of the coefficient matrix A.
+NB     : The partitioning blocking factor.
+P      : The number of process rows.
+Q      : The number of process columns.
+Time   : Time in seconds to solve the linear system.
+Gflops : Rate of execution for solving the linear system.
+
+The following parameter values will be used:
+
+N      :   11520
+NB     :      64      128      192      256
+PMAP   : Row-major process mapping
+P      :       1
+Q      :       3
+PFACT  :   Right
+NBMIN  :       4
+NDIV   :       2
+RFACT  :   Crout
+BCAST  :  1ringM
+DEPTH  :       1
+SWAP   : Mix (threshold = 64)
+L1     : transposed form
+U      : transposed form
+EQUIL  : yes
+ALIGN  : 8 double precision words
+
+--------------------------------------------------------------------------------
+
+- The matrix A is randomly generated for each test.
+- The following scaled residual check will be computed:
+      ||Ax-b||_oo / ( eps * ( || x ||_oo * || A ||_oo + || b ||_oo ) * N )
+- The relative machine precision (eps) is taken to be               1.110223e-16
+- Computational tests pass if scaled residuals are less than                16.0
+
+================================================================================
+T/V                N    NB     P     Q               Time                 Gflops
+--------------------------------------------------------------------------------
+WR11C2R4       11520    64     1     3             185.18              5.505e+00
+--------------------------------------------------------------------------------
+||Ax-b||_oo/(eps*(||A||_oo*||x||_oo+||b||_oo)*N)=        0.0033314 ...... PASSED
+================================================================================
+T/V                N    NB     P     Q               Time                 Gflops
+--------------------------------------------------------------------------------
+WR11C2R4       11520   128     1     3             240.47              4.239e+00
+--------------------------------------------------------------------------------
+||Ax-b||_oo/(eps*(||A||_oo*||x||_oo+||b||_oo)*N)=        0.0035776 ...... PASSED
+================================================================================
+T/V                N    NB     P     Q               Time                 Gflops
+--------------------------------------------------------------------------------
+WR11C2R4       11520   192     1     3             197.89              5.151e+00
+--------------------------------------------------------------------------------
+||Ax-b||_oo/(eps*(||A||_oo*||x||_oo+||b||_oo)*N)=        0.0035522 ...... PASSED
+================================================================================
+T/V                N    NB     P     Q               Time                 Gflops
+--------------------------------------------------------------------------------
+WR11C2R4       11520   256     1     3             201.41              5.061e+00
+--------------------------------------------------------------------------------
+||Ax-b||_oo/(eps*(||A||_oo*||x||_oo+||b||_oo)*N)=        0.0033944 ...... PASSED
+================================================================================
+
+Finished      4 tests with the following results:
+              4 tests completed and passed residual checks,
+              0 tests completed and failed residual checks,
+              0 tests skipped because of illegal input values.
+--------------------------------------------------------------------------------
+
+End of Tests.
+================================================================================
+Current time (1774369206) is Tue Mar 24 16:20:06 2026
+
+End of HPL section.
+Begin of Summary section.
+VersionMajor=1
+VersionMinor=5
+VersionMicro=0
+VersionRelease=f
+LANG=C
+Success=1
+sizeof_char=1
+sizeof_short=2
+sizeof_int=4
+sizeof_long=8
+sizeof_void_ptr=8
+sizeof_size_t=8
+sizeof_float=4
+sizeof_double=8
+sizeof_s64Int=8
+sizeof_u64Int=8
+sizeof_struct_double_double=16
+CommWorldProcs=3
+MPI_Wtick=1.000000e-09
+HPL_Tflops=0.00550514
+HPL_time=185.175
+HPL_eps=1.11022e-16
+HPL_RnormI=5.28804e-11
+HPL_Anorm1=2937.29
+HPL_AnormI=2941.71
+HPL_Xnorm1=8353.25
+HPL_XnormI=4.21882
+HPL_BnormI=0.499991
+HPL_N=11520
+HPL_NB=64
+HPL_nprow=1
+HPL_npcol=3
+HPL_depth=1
+HPL_nbdiv=2
+HPL_nbmin=4
+HPL_cpfact=R
+HPL_crfact=C
+HPL_ctop=1
+HPL_order=R
+HPL_dMACH_EPS=1.110223e-16
+HPL_dMACH_SFMIN=2.225074e-308
+HPL_dMACH_BASE=2.000000e+00
+HPL_dMACH_PREC=2.220446e-16
+HPL_dMACH_MLEN=5.300000e+01
+HPL_dMACH_RND=1.000000e+00
+HPL_dMACH_EMIN=-1.021000e+03
+HPL_dMACH_RMIN=2.225074e-308
+HPL_dMACH_EMAX=1.024000e+03
+HPL_dMACH_RMAX=1.797693e+308
+HPL_sMACH_EPS=5.960464e-08
+HPL_sMACH_SFMIN=1.175494e-38
+HPL_sMACH_BASE=2.000000e+00
+HPL_sMACH_PREC=1.192093e-07
+HPL_sMACH_MLEN=2.400000e+01
+HPL_sMACH_RND=1.000000e+00
+HPL_sMACH_EMIN=-1.250000e+02
+HPL_sMACH_RMIN=1.175494e-38
+HPL_sMACH_EMAX=1.280000e+02
+HPL_sMACH_RMAX=3.402823e+38
+dweps=1.110223e-16
+sweps=5.960464e-08
+HPLMaxProcs=3
+HPLMinProcs=3
+DGEMM_N=3839
+StarDGEMM_Gflops=1.96285
+SingleDGEMM_Gflops=2.3604
+PTRANS_GBs=0.423897
+PTRANS_time=0.611226
+PTRANS_residual=0
+PTRANS_n=5760
+PTRANS_nb=192
+PTRANS_nprow=1
+PTRANS_npcol=3
+MPIRandomAccess_LCG_N=67108864
+MPIRandomAccess_LCG_time=62.0951
+MPIRandomAccess_LCG_CheckTime=162.985
+MPIRandomAccess_LCG_Errors=0
+MPIRandomAccess_LCG_ErrorsFraction=0
+MPIRandomAccess_LCG_ExeUpdates=130895187
+MPIRandomAccess_LCG_GUPs=0.00210798
+MPIRandomAccess_LCG_TimeBound=60
+MPIRandomAccess_LCG_Algorithm=0
+MPIRandomAccess_N=67108864
+MPIRandomAccess_time=43.6362
+MPIRandomAccess_CheckTime=121.033
+MPIRandomAccess_Errors=0
+MPIRandomAccess_ErrorsFraction=0
+MPIRandomAccess_ExeUpdates=93003252
+MPIRandomAccess_GUPs=0.00213133
+MPIRandomAccess_TimeBound=60
+MPIRandomAccess_Algorithm=0
+RandomAccess_LCG_N=33554432
+StarRandomAccess_LCG_GUPs=0.0281352
+SingleRandomAccess_LCG_GUPs=0.0469685
+RandomAccess_N=33554432
+StarRandomAccess_GUPs=0.0290037
+SingleRandomAccess_GUPs=0.0485758
+STREAM_VectorSize=14745600
+STREAM_Threads=1
+StarSTREAM_Copy=10.1443
+StarSTREAM_Scale=5.90337
+StarSTREAM_Add=12.318
+StarSTREAM_Triad=6.67469
+SingleSTREAM_Copy=22.5914
+SingleSTREAM_Scale=15.5482
+SingleSTREAM_Add=16.5735
+SingleSTREAM_Triad=17.0397
+FFT_N=8388608
+StarFFT_Gflops=2.09628
+SingleFFT_Gflops=3.25211
+MPIFFT_N=8388608
+MPIFFT_Gflops=0.698912
+MPIFFT_maxErr=1.77027e-15
+MPIFFT_Procs=2
+MaxPingPongLatency_usec=341.259
+RandomlyOrderedRingLatency_usec=342.369
+MinPingPongBandwidth_GBytes=0.108692
+NaturallyOrderedRingBandwidth_GBytes=0.0992558
+RandomlyOrderedRingBandwidth_GBytes=0.109567
+MinPingPongLatency_usec=267.812
+AvgPingPongLatency_usec=314.063
+MaxPingPongBandwidth_GBytes=0.224948
+AvgPingPongBandwidth_GBytes=0.159286
+NaturallyOrderedRingLatency_usec=350.994
+FFTEnblk=16
+FFTEnp=8
+FFTEl2size=1048576
+M_OPENMP=-1
+omp_get_num_threads=0
+omp_get_max_threads=0
+omp_get_num_procs=0
+MemProc=-1
+MemSpec=-1
+MemVal=-1
+MPIFFT_time0=5.46e-07
+MPIFFT_time1=0.409172
+MPIFFT_time2=0.0352188
+MPIFFT_time3=0.402581
+MPIFFT_time4=0.118862
+MPIFFT_time5=0.400183
+MPIFFT_time6=5.93e-07
+CPS_HPCC_FFT_235=0
+CPS_HPCC_FFTW_ESTIMATE=0
+CPS_HPCC_MEMALLCTR=0
+CPS_HPL_USE_GETPROCESSTIMES=0
+CPS_RA_SANDIA_NOPT=0
+CPS_RA_SANDIA_OPT2=0
+CPS_USING_FFTW=0
+End of Summary section.
+########################################################################
+End of HPC Challenge tests.
+Current time (1774369206) is Tue Mar 24 16:20:06 2026
+
+########################################################################

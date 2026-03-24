@@ -1,0 +1,43 @@
+# master
+root@master:~# iperf3 -c node01
+Connecting to host node01, port 5201
+[  5] local 172.18.0.4 port 46610 connected to 172.18.0.3 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  4.04 GBytes  34.7 Gbits/sec   90   1.19 MBytes
+[  5]   1.00-2.00   sec  4.05 GBytes  34.7 Gbits/sec    0   1.20 MBytes
+[  5]   2.00-3.00   sec  4.01 GBytes  34.4 Gbits/sec   92   1.21 MBytes
+[  5]   3.00-4.00   sec  4.01 GBytes  34.5 Gbits/sec    1   1.21 MBytes
+[  5]   4.00-5.00   sec  3.97 GBytes  34.1 Gbits/sec    0   1.21 MBytes
+[  5]   5.00-6.00   sec  4.11 GBytes  35.3 Gbits/sec    0   1.22 MBytes
+[  5]   6.00-7.00   sec  4.04 GBytes  34.7 Gbits/sec    2   1.22 MBytes
+[  5]   7.00-8.00   sec  3.79 GBytes  32.5 Gbits/sec   91   1.22 MBytes
+[  5]   8.00-9.00   sec  3.78 GBytes  32.4 Gbits/sec    0   1.22 MBytes
+[  5]   9.00-10.00  sec  4.04 GBytes  34.7 Gbits/sec    0   1.22 MBytes
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  39.9 GBytes  34.3 Gbits/sec  276             sender
+[  5]   0.00-10.00  sec  39.9 GBytes  34.3 Gbits/sec                  receiver
+
+iperf Done.
+
+# node 02
+root@master:~# ssh root@node02 "iperf3 -c node01"
+Connecting to host node01, port 5201
+[  5] local 172.18.0.2 port 45796 connected to 172.18.0.3 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  3.85 GBytes  33.0 Gbits/sec    0   1.35 MBytes
+[  5]   1.00-2.00   sec  3.98 GBytes  34.2 Gbits/sec    0   2.11 MBytes
+[  5]   2.00-3.00   sec  3.89 GBytes  33.4 Gbits/sec    0   2.49 MBytes
+[  5]   3.00-4.00   sec  3.96 GBytes  34.1 Gbits/sec   46   2.49 MBytes
+[  5]   4.00-5.00   sec  3.89 GBytes  33.4 Gbits/sec   46   2.49 MBytes
+[  5]   5.00-6.00   sec  3.98 GBytes  34.2 Gbits/sec    0   2.49 MBytes
+[  5]   6.00-7.00   sec  3.81 GBytes  32.7 Gbits/sec    0   2.49 MBytes
+[  5]   7.00-8.00   sec  4.12 GBytes  35.4 Gbits/sec    0   2.49 MBytes
+[  5]   8.00-9.00   sec  4.10 GBytes  35.2 Gbits/sec    1   2.49 MBytes
+[  5]   9.00-10.00  sec  3.74 GBytes  32.1 Gbits/sec    0   2.50 MBytes
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  39.4 GBytes  33.9 Gbits/sec   93             sender
+[  5]   0.00-10.00  sec  39.4 GBytes  33.9 Gbits/sec                  receiver
+
+iperf Done.

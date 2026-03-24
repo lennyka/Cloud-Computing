@@ -1,0 +1,51 @@
+services:
+  master:
+    build: .
+    container_name: master
+    hostname: master
+    cpus: 1.0
+    mem_limit: 2048m
+    environment:
+      - OMPI_MCA_btl=tcp
+    volumes:
+      - ./outputs:/outputs
+      - ./benchmarks/master:/benchmarks
+    depends_on:
+      node01:
+        condition: service_started
+      node02:
+        condition: service_started
+    networks:
+      - cluster-net
+
+  node01:
+    build: .
+    container_name: node01
+    hostname: node01
+    cpus: 1.0
+    mem_limit: 2048m
+    environment:
+      - OMPI_MCA_btl=tcp
+    volumes:
+      - ./outputs:/outputs
+      - ./benchmarks/node01:/benchmarks
+    networks:
+      - cluster-net
+
+  node02:
+    build: .
+    container_name: node02
+    hostname: node02
+    cpus: 1.0
+    mem_limit: 2048m
+    environment:
+      - OMPI_MCA_btl=tcp
+    volumes:
+      - ./outputs:/outputs
+      - ./benchmarks/node02:/benchmarks
+    networks:
+      - cluster-net
+
+networks:
+  cluster-net:
+    driver: bridge
